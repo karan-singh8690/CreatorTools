@@ -21,6 +21,9 @@ import {
   Heading,
   Printer,
   Type,
+  Sparkles,
+  PlayCircle,
+  Download,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -42,6 +45,9 @@ const viewTitles: Record<ViewType, { title: string; icon: React.ElementType }> =
   'background': { title: 'Background', icon: Image },
   'crop': { title: 'Crop PDF', icon: Crop },
   'sign': { title: 'Sign PDF', icon: PenTool },
+  'cleanup': { title: 'PDF Cleanup', icon: Sparkles },
+  'terabox-player': { title: 'Terabox Player', icon: PlayCircle },
+  'universal-downloader': { title: 'Video Downloader', icon: Download },
   'settings': { title: 'Settings', icon: Settings },
 }
 

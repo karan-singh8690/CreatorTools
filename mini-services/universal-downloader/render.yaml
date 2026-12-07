@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: creatortools-universal-downloader
+    runtime: docker
+    plan: starter
+    branch: deploy
+    dockerfilePath: ./mini-services/universal-downloader/Dockerfile
+    dockerContext: ./mini-services/universal-downloader
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DOWNLOADER_HOST
+        value: 0.0.0.0
+      - key: POW_DIFFICULTY_BITS
+        value: "19"
+      - key: DOWNLOADER_ALLOWED_ORIGINS
+        sync: false

@@ -14,3 +14,10 @@ examples
 mini-services
 scripts
 skills
+!mini-services/
+mini-services/*
+!mini-services/universal-downloader/
+!mini-services/universal-downloader/**
+!scripts/
+scripts/*
+!scripts/start-app-with-downloader.sh

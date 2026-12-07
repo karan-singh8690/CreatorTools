@@ -27,6 +27,7 @@ import { SignPdf } from '@/components/pdf-element/sign-pdf'
 import { SettingsPage } from '@/components/pdf-element/settings-page'
 import { CleanupPdf } from '@/components/pdf-element/cleanup-pdf'
 import { TeraboxPlayer } from '@/components/terabox/terabox-player'
+import { UniversalDownloader } from '@/components/universal-downloader/universal-downloader'
 import { motion } from 'framer-motion'
 
 import {
@@ -51,6 +52,7 @@ import {
   Hash,
   Heading,
   PlayCircle,
+  Download,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -71,6 +73,7 @@ const popularTools = [
   { id: 'bates', label: 'Bates Number', desc: 'Page numbering', icon: Hash, color: 'text-slate-600', bg: 'bg-slate-50', ring: 'ring-slate-500/20', view: 'bates-number' as ViewType },
   { id: 'cleanup', label: 'PDF Cleanup', desc: 'Remove watermarks', icon: Sparkles, color: 'text-rose-600', bg: 'bg-rose-50', ring: 'ring-rose-500/20', view: 'cleanup' as ViewType },
   { id: 'terabox', label: 'Terabox Player', desc: 'Stream Terabox videos', icon: PlayCircle, color: 'text-indigo-600', bg: 'bg-indigo-50', ring: 'ring-indigo-500/20', view: 'terabox-player' as ViewType },
+  { id: 'universal-downloader', label: 'Video Downloader', desc: '1,700+ supported sites', icon: Download, color: 'text-blue-600', bg: 'bg-blue-50', ring: 'ring-blue-500/20', view: 'universal-downloader' as ViewType },
 ]
 
 const fadeUp = {
@@ -249,7 +252,8 @@ function HomeContent() {
         'home', 'all-tools', 'pdf-viewer', 'combine-files', 'batch-print',
         'convert', 'ocr', 'compress', 'qr-generator', 'extract-text',
         'watermark', 'security', 'header-footer', 'bates-number',
-        'background', 'crop', 'sign', 'cleanup', 'terabox-player', 'settings',
+        'background', 'crop', 'sign', 'cleanup', 'terabox-player',
+        'universal-downloader', 'settings',
       ]
       if (validViews.includes(tool as ViewType)) {
         setCurrentView(tool as ViewType)
@@ -295,6 +299,8 @@ function HomeContent() {
         return <CleanupPdf />
       case 'terabox-player':
         return <TeraboxPlayer />
+      case 'universal-downloader':
+        return <UniversalDownloader />
       case 'settings':
         return <SettingsPage />
       case 'qr-generator':

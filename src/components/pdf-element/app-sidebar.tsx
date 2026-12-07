@@ -30,6 +30,7 @@ import {
   Sparkles,
   Settings,
   PlayCircle,
+  Download,
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -59,6 +60,7 @@ const toolItems: ToolNavItem[] = [
   { id: 'sign', label: 'Sign Document', icon: PenTool, view: 'sign' },
   { id: 'cleanup', label: 'BG & Watermark Remover', icon: Sparkles, view: 'cleanup' },
   { id: 'terabox-player', label: 'Terabox Player', icon: PlayCircle, view: 'terabox-player' },
+  { id: 'universal-downloader', label: 'Video Downloader', icon: Download, view: 'universal-downloader' },
   { id: 'security', label: 'Security', icon: Lock, view: 'security' },
   { id: 'convert', label: 'Convert PDF', icon: ArrowRightLeft, view: 'convert' },
   { id: 'ocr', label: 'OCR PDF', icon: ScanLine, view: 'ocr' },
@@ -81,6 +83,7 @@ function getActiveToolId(currentView: ViewType): string | null {
     sign: 'sign',
     cleanup: 'cleanup',
     'terabox-player': 'terabox-player',
+    'universal-downloader': 'universal-downloader',
     security: 'security',
     convert: 'convert',
     ocr: 'ocr',

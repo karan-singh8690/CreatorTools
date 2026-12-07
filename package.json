@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 --webpack 2>&1 | tee dev.log",
+    "dev:universal-downloader": "python3 mini-services/universal-downloader/server.py",
     "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
-    "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
+    "start": "NODE_ENV=production sh scripts/start-app-with-downloader.sh",
     "postinstall": "prisma generate",
     "lint": "eslint .",
     "db:push": "prisma db push",

@@ -1,8 +1,32 @@
 # Deploy CreatorTools
 
-CreatorTools is a Next.js 16 app that needs **system binaries** (Ghostscript,
-Tesseract OCR, Poppler, qpdf) for its advanced PDF features. These are **not
-available on Vercel** — you must deploy to a container platform.
+## Vercel app with the downloader on Render
+
+The universal downloader runs as a separate Python service because Vercel does
+not run this app's long-lived yt-dlp server. The UI connects directly to the
+downloader so large media responses do not pass through a Vercel function.
+
+1. Create a Render Blueprint from this repository and set its Blueprint file
+   path to `mini-services/universal-downloader/render.yaml`. Set
+   `DOWNLOADER_ALLOWED_ORIGINS` to the exact Vercel origin(s), for example
+   `https://your-project.vercel.app` (comma-separated for multiple origins).
+   Redeploy after setting it.
+2. In your existing Vercel project, set:
+   - `NEXT_PUBLIC_UNIVERSAL_DOWNLOADER_URL` to the Render service origin, with
+     no `/api` suffix (for example `https://creatortools-universal-downloader.onrender.com`).
+   - `NEXT_PUBLIC_SITE_URL` to the Vercel app's public origin.
+3. Redeploy the existing Vercel project so the public downloader URL is
+   included in its client bundle.
+
+**Important:** this enables the video downloader only. The existing PDF
+processing APIs use Ghostscript, Tesseract, Poppler, qpdf, and local
+file/database storage; those features are not Vercel-compatible in their
+current form and need a separate migration to external processing/storage.
+
+## Deploy the full app on Docker (Render recommended)
+
+CreatorTools' PDF features require system binaries (Ghostscript, Tesseract OCR,
+Poppler, qpdf), so the full app still needs a container platform.
 
 ## Quick deploy (Render.com — recommended)
 
@@ -39,10 +63,9 @@ docker run -p 3000:3000 \
   creatortools
 ```
 
-## ⚠️ Why NOT Vercel?
+## Vercel limitations
 
-The PDF Cleanup tool (watermark removal, scan cleanup, OCR, PDF/A output,
-smart compression) shells out to:
+The PDF and file APIs shell out to or rely on:
 
 | Binary | Purpose |
 |--------|---------|
@@ -51,8 +74,9 @@ smart compression) shells out to:
 | `pdftoppm` / `pdfinfo` / `pdftotext` / `pdfimages` (Poppler) | Page rendering, text/bbox extraction, image analysis |
 | `qpdf` | PDF optimization, repair |
 
-Vercel's serverless functions **cannot install system packages**. Deploying to
-Vercel would make these features crash. The Dockerfile installs all of them.
+Vercel functions do not provide these system binaries or persistent local
+storage. The downloader is configured as an external service above, but this
+does not migrate the existing PDF APIs.
 
 ## Environment variables
 
@@ -60,13 +84,30 @@ Vercel would make these features crash. The Dockerfile installs all of them.
 |-----|----------|---------|-------|
 | `DATABASE_URL` | Yes | `file:/app/db/custom.db` | SQLite path. Use a persistent volume in production. |
 | `NEXT_PUBLIC_SITE_URL` | Yes | — | Your deployed URL (for SEO/sitemap/canonical). |
+| `NEXT_PUBLIC_UNIVERSAL_DOWNLOADER_URL` | Vercel only | — | Public Render downloader origin; no `/api` suffix. |
 | `NODE_ENV` | — | `production` | Set automatically in Docker. |
+| `UNIVERSAL_DOWNLOADER_URL` | — | `http://127.0.0.1:8766` | Server-side downloader proxy URL for local/Docker use. |
+| `DOWNLOADER_ALLOWED_ORIGINS` | Render downloader | — | Exact Vercel origin(s), comma-separated. |
 
 ## First run
 
 The Docker `CMD` runs `prisma db push` on every startup, which creates the
-SQLite database (if it doesn't exist) and applies the schema. No manual
-migration step needed.
+SQLite database (if it doesn't exist) and applies the schema, then starts the
+private yt-dlp downloader service with the app. No manual migration step needed.
+
+## Local video downloader development
+
+The downloader UI is available alongside the Next.js app. In one terminal,
+create a Python virtual environment and start its backend:
+
+```bash
+python3 -m venv .venv-downloader
+.venv-downloader/bin/pip install -r mini-services/universal-downloader/requirements.txt
+PATH="$PWD/.venv-downloader/bin:$PATH" bun run dev:universal-downloader
+```
+
+In another terminal, run `bun run dev`. Only download videos you own or are
+authorized to use.
 
 ## Health check
 

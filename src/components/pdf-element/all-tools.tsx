@@ -20,6 +20,7 @@ import {
   Crop,
   Sparkles,
   PlayCircle,
+  Download,
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -54,6 +55,7 @@ const allTools: ToolItem[] = [
   { id: 'crop', label: 'Crop', description: 'Crop PDF pages with visual editor.', icon: Crop, badge: 'New', view: 'crop' },
   { id: 'cleanup', label: 'Background & Watermark Remover', description: 'Remove watermarks, backgrounds & clean scanned pages.', icon: Sparkles, badge: 'New', view: 'cleanup' },
   { id: 'terabox-player', label: 'Terabox Player', description: 'Stream Terabox videos instantly without ads.', icon: PlayCircle, badge: 'New', view: 'terabox-player' },
+  { id: 'universal-downloader', label: 'Video Downloader', description: 'Download videos from 1,700+ supported sites.', icon: Download, badge: 'New', view: 'universal-downloader' },
 ]
 
 export function AllTools() {
