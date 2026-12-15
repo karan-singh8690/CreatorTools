@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -7,6 +8,8 @@ import { FeedbackButton } from "@/components/feedback/feedback-button";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SettingsInitializer } from "@/components/settings-initializer";
 import { SITE_URL } from "@/lib/seo-config";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,15 +23,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  // Canonical for the homepage — every /?tool=... variant of this page
-  // canonicalizes to "/", so Google treats them as duplicates of the
-  // homepage instead of "duplicate without user-selected canonical".
   alternates: {
     canonical: "/",
   },
   title: "CreatorTools - PDF Editor & Manager",
   description: "CreatorTools - Edit, convert, OCR, combine, and manage PDF files with AI-powered features. 18+ free online PDF tools.",
-  keywords: ["PDF", "editor", "convert", "OCR", "combine", "compress", "CreatorTools", "QR code", "watermark", "sign", "compress"],
+  keywords: ["PDF", "editor", "convert", "OCR", "combine", "compress", "CreatorTools", "QR code", "watermark", "sign"],
   authors: [{ name: "CreatorTools" }],
   icons: {
     icon: "/favicon.png",
@@ -41,21 +41,20 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD Structured Data for SEO
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "CreatorTools",
-  "description": "CreatorTools - Edit, convert, OCR, combine, compress, watermark, sign, and manage PDF files with AI-powered features. 18+ free online PDF tools.",
-  "url": SITE_URL,
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Web Browser",
-  "offers": {
+  name: "CreatorTools",
+  description: "CreatorTools - Edit, convert, OCR, combine, compress, watermark, sign, and manage PDF files with AI-powered features. 18+ free online PDF tools.",
+  url: SITE_URL,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Web Browser",
+  offers: {
     "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
+    price: "0",
+    priceCurrency: "USD",
   },
-  "featureList": [
+  featureList: [
     "PDF Compression",
     "PDF Conversion",
     "OCR Text Extraction",
@@ -68,12 +67,12 @@ const jsonLd = {
     "PDF Cropping",
     "Header & Footer",
     "Bates Numbering",
-    "Batch Printing"
+    "Batch Printing",
   ],
-  "author": {
+  author: {
     "@type": "Organization",
-    "name": "CreatorTools"
-  }
+    name: "CreatorTools",
+  },
 };
 
 export default function RootLayout({
@@ -89,9 +88,29 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
+
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen`}
       >
+        {/* Google Analytics 4 */}
+        {GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                window.gtag = gtag;
+                gtag('js', new Date());
+                gtag('config', '${GA_ID}');
+              `}
+            </Script>
+          </>
+        )}
+
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -108,3 +127,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+
