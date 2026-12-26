@@ -1,5 +1,5 @@
 'use client'
-
+import AdsterraBanner from '@/components/ads/adsterra-banner'
 import { useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useAppStore, type ViewType } from '@/store/app-store'
@@ -137,6 +137,9 @@ function HomeView() {
         </div>
       </div>
 
+      {/* Adsterra Banner */}
+      <AdsterraBanner />
+      
       {/* ─── Main Content ──────────────────────────────────────────────────── */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-10 py-5 sm:py-8 space-y-6 sm:space-y-10">
 
