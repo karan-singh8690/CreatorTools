@@ -3,6 +3,31 @@
 Is guide se **poora app sirf Vercel par** chalta hai — koi Railway/Render/Docker
 ki zarurat NAHI hai. Video Downloader aur PDF Cleanup sab in-process chalte hain.
 
+## 0. Serverless Function Limit Fix (Hobby plan — "No more than 12 Serverless Functions")
+
+**Problem:** Vercel Hobby plan ek deployment me sirf **12 serverless functions**
+allow karta hai. Is project me pehle **49 API route files** thi (har `route.ts`
+= 1 function) + 1 middleware — deploy fail ho jata tha.
+
+**Fix (applied):** Saare API routes ab **5 catch-all dispatcher functions** me
+consolidate ho gaye hain. URLs **bilkul same** hain — frontend me zero changes:
+
+| Dispatcher route | Kya serve karta hai |
+|---|---|
+| `src/app/api/[[...path]]/route.ts` | `/api` + top-level routes (chat, clean-scan, feedback, preview-clean, remove-background, remove-watermark, storage) |
+| `src/app/api/files/[[...path]]/route.ts` | Saare 34 `/api/files*` endpoints (list/upload, batch tools, per-file actions) |
+| `src/app/api/cleanup/[...path]/route.ts` | 4 cleanup endpoints (analyze, combine, download, status) |
+| `src/app/api/terabox/[...path]/route.ts` | terabox resolve + stream |
+| `src/app/api/universal-downloader/[...path]/route.ts` | downloader (pehle se catch-all tha) |
+
+- **Total: 5 API functions + 1 middleware = 6/12** — Hobby plan me comfortable fit.
+- Original handler code move hui hai `src/server/api/**` me, byte-for-byte same.
+- Nayi API route add karni ho to: handler module `src/server/api/` me banao aur
+  dispatcher ka route-map update karo (ya `scripts/consolidate_api_routes*.py`
+  re-run karo) — **naya `route.ts` mat banana** warna function count phir badh jayega.
+- Blog/Tools/Video-downloader pages `generateStaticParams` se SSG hain — ye
+  functions count nahi karte.
+
 ## 1. Kya Vercel par chalta hai (in fixes ke baad)
 
 - PDF Upload (direct + chunked, 100MB tak) + saare pdf-lib tools (merge, split,
