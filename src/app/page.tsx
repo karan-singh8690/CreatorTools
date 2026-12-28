@@ -1,5 +1,7 @@
 'use client'
 import AdsterraBanner from '@/components/ads/adsterra-banner'
+import AdsterraSmartlink from '@/components/ads/adsterra-smartlink'
+import AdsterraContainerBanner from '@/components/ads/adsterra-container-banner'
 import { useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useAppStore, type ViewType } from '@/store/app-store'
@@ -184,6 +186,18 @@ function HomeView() {
             ))}
           </div>
         </motion.section>
+
+        {/* ─── Adsterra Smartlink ─────────────────────────────────────────── */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.4 }}
+        >
+          <AdsterraSmartlink variant="banner" />
+        </motion.div>
+
+        {/* ─── Adsterra Container Banner ───────────────────────────────────── */}
+        <AdsterraContainerBanner minHeight={250} />
 
         {/* ─── Recent Files ──────────────────────────────────────────────── */}
         <motion.section

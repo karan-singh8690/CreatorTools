@@ -23,6 +23,8 @@ import {
   Video,
 } from 'lucide-react'
 import { useAppStore } from '@/store/app-store'
+import AdsterraSmartlink from '@/components/ads/adsterra-smartlink'
+import AdsterraContainerBanner from '@/components/ads/adsterra-container-banner'
 
 const VIDEO_POSTER =
   'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkNsaWNrIFBsYXkgVmlkZW8gdG8gc3RhcnQgc3RyZWFtaW5nPC90ZXh0Pjwvc3ZnPg=='
@@ -421,6 +423,17 @@ export function TeraboxPlayer() {
               </div>
             </div>
           </div>
+
+          {/* Adsterra Smartlink */}
+          <AdsterraSmartlink
+            variant="card"
+            title="Watch More — Movies & Web Series in HD"
+            subtitle="Thousands of free HD videos, updated daily. No sign-up required."
+            cta="Explore Free"
+          />
+
+          {/* Adsterra Container Banner */}
+          <AdsterraContainerBanner minHeight={250} />
 
           {/* Disclaimer footer */}
           <div className="text-center space-y-2 pb-4">

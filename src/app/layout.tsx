@@ -111,6 +111,13 @@ export default function RootLayout({
           </>
         )}
 
+        {/* Adsterra popunder / social bar — loads once, site-wide */}
+        <Script
+          src="https://4xfreedom.com/1/e63129e349340b2d989e13197e5f9158"
+          strategy="afterInteractive"
+          data-cfasync="false"
+        />
+
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -127,5 +134,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-
