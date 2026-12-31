@@ -1,19 +1,5 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-
-declare global {
-  interface Window {
-    atOptions?: {
-      key: string
-      format: string
-      height: number
-      width: number
-      params: Record<string, unknown>
-    }
-  }
-}
-
 interface AdConfig {
   key: string
   src: string
@@ -28,12 +14,11 @@ const DESKTOP: AdConfig = {
   width: 728,
   height: 90,
 }
-
-// TODO: Adsterra dashboard me ek 300x250 mobile banner banao aur
-// yahan uska key + src paste karo (same format: https://dcengg.org/22/<KEY>)
+ 
+// 300x250 — mobile banner (Adsterra dashboard new unit)
 const MOBILE: AdConfig = {
-  key: '9d27e516e4f4c8c1c0d7195cb493742f',
-  src: 'https://dcengg.org/22/9d27e516e4f4c8c1c0d7195cb493742f',
+  key: 'dd16ae98183edd52b350ebf0c35a86d8',
+  src: 'https://dcengg.org/22/dd16ae98183edd52b350ebf0c35a86d8',
   width: 300,
   height: 250,
 }
@@ -43,38 +28,36 @@ const MOBILE: AdConfig = {
  * banner (desktop/mobile) renders; each placement gets its own
  * atOptions + script tag.
  */
-function AdUnit({ config, minH }: { config: AdConfig; minH?: number }) {
-  const containerRef = useRef<HTMLDivElement>(null)
+function AdUnit({ config }: { config: AdConfig }) {
+  const srcDoc = `<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>html,body{margin:0;padding:0;overflow:hidden;}</style>
+  </head>
+  <body>
+    <script type="text/javascript">
+      atOptions = {
+        'key': '${config.key}',
+        'format': 'iframe',
+        'height': ${config.height},
+        'width': ${config.width},
+        'params': {}
+      };
+    </script>
+    <script data-cfasync="false" src="${config.src}"></script>
+  </body>
+</html>`
 
-  useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
-
-    window.atOptions = {
-      key: config.key,
-      format: 'iframe',
-      height: config.height,
-      width: config.width,
-      params: {},
-    }
-
-    const script = document.createElement('script')
-    script.src = config.src
-    script.async = true
-    script.setAttribute('data-cfasync', 'false')
-
-    container.appendChild(script)
-
-    return () => {
-      container.innerHTML = ''
-    }
-  }, [config])
 
   return (
-    <div
-      ref={containerRef}
-      className="flex w-full justify-center overflow-hidden"
-      style={{ minHeight: minH ?? config.height }}
+    <iframe
+      title={`Advertisement ${config.width}x${config.height}`}
+      srcDoc={srcDoc}
+      width={config.width}
+      height={config.height}
+      scrolling="no"
+      style={{ border: 0, display: 'block', maxWidth: '100%' }}
     />
   )
 }

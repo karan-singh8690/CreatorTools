@@ -6,6 +6,8 @@ import {
   CATEGORY_LABELS,
   type DownloaderCategory,
 } from '@/lib/downloader-sites'
+import AdsterraBanner from '@/components/ads/adsterra-banner'
+import AdsterraSmartlink from '@/components/ads/adsterra-smartlink'
 
 export const metadata: Metadata = {
   title: 'Free Video Downloader — Save Videos from 1700+ Sites',
@@ -188,7 +190,10 @@ export default function VideoDownloaderHub() {
           </div>
         </div>
       </section>
-
+      
+      {/* Ad: responsive banner */}
+      <AdsterraBanner />
+       
       {/* Site directory */}
       <main className="max-w-6xl mx-auto px-6 py-14">
         {groups.map((group) => (
@@ -293,6 +298,10 @@ export default function VideoDownloaderHub() {
             ))}
           </div>
         </section>
+        {/* Ad: sponsored card */}
+        <div className="max-w-4xl mx-auto pb-10">
+          <AdsterraSmartlink variant="card" />
+        </div>
       </main>
 
       {/* Footer */}

@@ -17,7 +17,7 @@ import { Play, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export const SMARTLINK_URL =
-  'https://asiafilm.org/4/eae4a17bfcd6f157b83b3d4763d020d9'
+  'https://demper.org/4/7f29edc3242cfed1956cca1744faee82'
 
 interface AdsterraSmartlinkProps {
   /**

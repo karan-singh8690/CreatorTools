@@ -2,6 +2,8 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { blogArticles, getBlogCategories } from '@/lib/blog-data'
 import { SITE_URL } from '@/lib/seo-config'
+import AdsterraBanner from '@/components/ads/adsterra-banner'
+import AdsterraSmartlink from '@/components/ads/adsterra-smartlink'
 
 export function generateMetadata(): Metadata {
   return {
@@ -197,6 +199,9 @@ export default function BlogListPage() {
         </div>
       </section>
 
+      {/* Ad: responsive banner */}
+      <AdsterraBanner />
+
       {/* CTA Banner */}
       <section className="py-12 sm:py-16 bg-gradient-to-b from-gray-50/80 to-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -220,7 +225,14 @@ export default function BlogListPage() {
           </div>
         </div>
       </section>
-
+      
+      {/* Ad: sponsored card */}
+      <section className="pb-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <AdsterraSmartlink variant="card" />
+        </div>
+      </section>
+      
       {/* Footer */}
       <footer className="border-t border-gray-100 py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">

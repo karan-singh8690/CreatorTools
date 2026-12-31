@@ -17,6 +17,9 @@ import {
 } from 'lucide-react'
 import { SITE_URL } from '@/lib/seo-config'
 import type { ToolSEO } from '@/lib/seo-config'
+import AdsterraBanner from '@/components/ads/adsterra-banner'
+import AdsterraSmartlink from '@/components/ads/adsterra-smartlink'
+import AdsterraNativeBanner from '@/components/ads/adsterra-native-banner'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -169,6 +172,9 @@ export function ToolLandingPage({ tool }: { tool: ToolSEO }) {
           </motion.div>
         </div>
       </section>
+      
+      {/* ── Ad: responsive banner (300x250 mobile / 728x90 desktop) ── */}
+      <AdsterraBanner />
 
       {/* ── About (long-form unique content) ── */}
       {tool.body && tool.body.length > 0 && (
@@ -289,6 +295,9 @@ export function ToolLandingPage({ tool }: { tool: ToolSEO }) {
           </motion.div>
         </div>
       </section>
+      
+      {/* ── Ad: native banner ── */}
+      <AdsterraNativeBanner minHeight={250} />
 
       {/* ── CTA Banner ── */}
       <section className="py-16 sm:py-20 bg-white">
@@ -353,6 +362,13 @@ export function ToolLandingPage({ tool }: { tool: ToolSEO }) {
               <FAQItem key={item.question} question={item.question} answer={item.answer} />
             ))}
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── Ad: sponsored card ── */}
+      <section className="pb-8">
+        <div className="max-w-3xl mx-auto px-6">
+          <AdsterraSmartlink variant="card" />
         </div>
       </section>
 

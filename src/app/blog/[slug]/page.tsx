@@ -7,6 +7,9 @@ import {
   getRelatedArticles,
 } from '@/lib/blog-data'
 import { SITE_URL } from '@/lib/seo-config'
+import AdsterraBanner from '@/components/ads/adsterra-banner'
+import AdsterraSmartlink from '@/components/ads/adsterra-smartlink'
+import AdsterraNativeBanner from '@/components/ads/adsterra-native-banner'
 
 // Generate static paths for all blog articles
 export function generateStaticParams() {
@@ -347,10 +350,16 @@ export default async function BlogArticlePage({
         </div>
       </header>
 
+      {/* ── Ad: responsive banner ── */}
+      <AdsterraBanner />
+ 
       {/* ── Article Content ── */}
       <article className="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
         <div className="prose-custom">{renderContent(article.content)}</div>
       </article>
+
+      {/* ── Ad: native banner ── */}
+      <AdsterraNativeBanner minHeight={250} />
 
       {/* ── FAQ Section ── */}
       {article.faq && article.faq.length > 0 && (
@@ -422,6 +431,13 @@ export default async function BlogArticlePage({
         </section>
       )}
 
+      {/* ── Ad: sponsored card ── */}
+      <section className="py-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <AdsterraSmartlink variant="card" />
+        </div>
+      </section>
+      
       {/* ── Related Articles ── */}
       {relatedArticles.length > 0 && (
         <section className="py-12 sm:py-16 bg-gradient-to-b from-gray-50/80 to-white">
